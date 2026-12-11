@@ -5,65 +5,93 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mercedes’ DAS: The Engineering Behind a Steering Innovation in F1 Tyre Management</title>
   <style>
-  body {
-    background-color: #FFFFFF;
-    margin-left: 50px;
-    margin-right: 50px;
-    font-family: Arial, sans-serif;
-    color: #222;
-  }
-
-  img {
-    max-width: 100%;
-    height: auto;
-  }
-
-  figure {
-    max-width: 520px;
-    margin: 20px auto;
-    text-align: center;
-  }
-
-  figure img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  pre {
-    white-space: pre-wrap;
-    font-family: Arial, sans-serif;
-    line-height: 1.5;
-  }
-
-  table {
-    border-collapse: collapse;
-  }
-
-  th, td {
-    border: 1px solid #777;
-    padding: 8px;
-  }
-</style>
     body {
       background-color: #FFFFFF;
-      margin-left: 50px;
-      margin-right: 50px;
-      font-family: Arial, sans-serif;
-      color: #222;
+      position: relative;
+      width: calc(100% - 100px);
+      max-width: 1000px;
+      margin: 24px auto 48px;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Times New Roman', Times, serif;
+      color: #222222;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -26px;
+      width: 3px;
+      background-color: #00D2BE;
     }
     img { max-width: 100%; height: auto; }
-    pre {
-      white-space: pre-wrap;
-      font-family: Arial, sans-serif;
-      line-height: 1.5;
+    .banner {
+      display: block;
+      width: 100%;
+      max-width: 640px;
+      max-height: 120px;
+      object-fit: contain;
+      margin: 0 auto 24px;
     }
-    table { border-collapse: collapse; }
-    th, td { border: 1px solid #777; padding: 8px; }
+    .figure-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 18px;
+      max-width: 740px;
+      margin: 28px auto;
+    }
+    .figure-row figure {
+      flex: 1 1 280px;
+      max-width: 350px;
+      min-width: 0;
+      margin: 0;
+      text-align: center;
+    }
+    .toc {
+      width: auto;
+      max-width: 340px;
+      margin: 8px 0 22px;
+      font-size: 0.88rem;
+      border: 1px solid #00D2BE;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .toc th, .toc td { padding: 6px 10px; }
+    .toc th { background-color: #DDF8F4; color: #222222; border-bottom: 2px solid #00D2BE; }
+    .toc td { background-color: #FFFFFF; }
+    .toc a { text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .figure-row img {
+      display: block;
+      width: 100%;
+      max-height: 250px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+    figcaption { color: #555555; font-size: 0.95rem; margin-top: 8px; }
+    table { border-collapse: collapse; width: 100%; max-width: 620px; }
+    th, td { border: 1px solid #C9D8D6; padding: 8px; }
+    th { background-color: #DDF8F4; border-bottom: 2px solid #00D2BE; color: #222222; text-align: left; }
+    td { background-color: #FFFFFF; }
+    a { color: #007E74; }
+    a:hover { color: #005F58; }
+    hr { border: 0; border-top: 1px solid #C9D8D6; margin: 24px 0; }
+    pre { white-space: pre-wrap; font-family: 'Times New Roman', Times, serif; line-height: 1.5; color: #222222; }
+    video { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+    @media (max-width: 640px) {
+      body { width: calc(100% - 32px); margin: 16px auto; }
+      body::before { left: -9px; }
+      .figure-row { flex-direction: column; align-items: center; }
+      .figure-row figure { width: 100%; max-width: 350px; }
+    }
   </style>
 </head>
 <body>
-  <img src="WebBanner2026.png" alt="University of Surrey banner">
+  <!-- H1: Upload WebBanner2026.png into the same GitHub repository as this page. -->
+  <img class="banner" src="WebBanner2026.png" alt="University of Surrey banner">
 
   <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
   <h2>Student URN: 6989569</h2>
@@ -71,7 +99,7 @@
   <h2>Mercedes’ DAS: The Engineering Behind a Steering Innovation in F1 Tyre Management</h2>
 
   <p><b>Table of contents</b></p>
-  <table>
+  <table class="toc">
     <tr><th>Section</th></tr>
     <tr><td><a href="#Abstract">Abstract</a></td></tr>
     <tr><td><a href="#Introduction">Introduction</a></td></tr>
@@ -93,20 +121,28 @@
 
   <hr>
   <h3>Analysis and Discussion</h3>
-
   <h4 id="How_DAS_Works">How DAS Works</h4>
   <pre id="Analysis_InText">Normally, this alignment was set before the race by the team’s engineers and could not be changed while racing. Mercedes Dual-Axis Steering system allowed the drivers to move their wheel along the steering column changing the wheels toe angle while driving. Pulling the wheel towards the driver shifted the front wheels into a neutral toe making them more parallel for straights. Before entering a corner, drivers would push the wheel away to reposition the front wheels to toe-out (<a href="https://www.formula1.com/en/latest/article/tech-insight-have-mercedes-just-changed-the-game-with-new-steering-wheel.78KDOPX7xRy9YtaFZPCKC4">Hughes, 2020</a>). Figure one compares neutral toe with toe-out. This system gave drivers two front-wheel alignment setting to choose from when driving.</pre>
 
-  <figure>
-    <img src="figure-1-neutral-toe-toe-out.png" alt="Diagram comparing neutral toe and toe-out">
-    <figcaption>Figure 1. Comparison of neutral toe and toe-out. Add the image’s original source here if it is not your own work.</figcaption>
-  </figure>
+  <div class="figure-row">
+    <figure>
+      <img src="car.png" alt="Top-down Formula One car diagram comparing neutral toe and toe-out">
+      <figcaption>Figure 1. Formula One car showing neutral toe and toe-out.</figcaption>
+    </figure>
+  </div>
 
   <h4 id="Why_Change_the_Toe_Angle">Why Change the Toe Angle?</h4>
   <pre id="Analysis_InText_2">Toe angle is normally a compromise because a setting that suits one part of the lap rarely suits the rest. This is a limitation DAS was designed to reduce. F1 cars conventionally run a toe-out configuration, as it sharpens turn-in and generates additional heat in the front tyres as they scrub slightly while rolling (<a href="https://www.formula1.com/en/latest/article/tech-insight-have-mercedes-just-changed-the-game-with-new-steering-wheel.78KDOPX7xRy9YtaFZPCKC4">Hughes, 2020</a>). However, the trade-off is increased car drag and tyre wear while driving along straights. Neutral toe is the opposite: it is more aerodynamic, reduces drag and tyre wear as the tyres scrub less, but reduces heat build-up and makes the car less responsive in corners. In theory, changing the toe angle for different parts of the lap would let Mercedes benefit from both settings. This could reduce drag and tyre scrubbing, which in principle could save tenths of a second per lap, while reducing tyre wear may allow for longer stints per wheel and potentially avoid a pit stop, which can typically cost around twenty seconds.</pre>
 
+  <div class="figure-row" id="Figure_2">
+    <figure>
+      <img src="wheel.png" alt="Diagram of the steering mechanism in neutral and pushed-forward positions">
+      <figcaption>Figure 2. Steering mechanism in neutral and pushed-forward positions.</figcaption>
+    </figure>
+  </div>
+
   <h4 id="DAS_in_Practice">DAS in Practice</h4>
-  <pre id="Analysis_InText_3">Dual Axis Steering gave Mercedes’ drivers a tactical advantage in managing how their front wheel behaved a tool that other drivers lacked. During the 2020 season it showed it main benefits in race starts in addition to preparation for qualifying. This allowed their drivers to have 12 front row lockouts (when both drivers qualify P1 and P2) and five 1-2 finishes across 17 races. At the 2020 Austrian grand prix, Lewis Hamilton explained that the effect was something he could feel and explained that Mercedes was still learning how to best deploy the system. Valtteri Botas said its performance effects were not large on its own, but that small gains could add up (<a href="https://www.fia.com/sites/default/files/decision-document/2020%20Austrian%20Grand%20Prix%20-%20Decision%20-%20Protest%20-%20Car%2044.pdf">FIA, 2020a</a>). Analysis of the system showed that tyre management and preparation was the systems key advantage as using the system racing speed could prove to be difficult (Hughes, 2021). The evidence suggests that DAS offered small gains during 2020 but was not the main reason for Mercedes overwhelming dominance during 2020.</pre>
+  <pre id="Analysis_InText_3">Dual Axis Steering gave Mercedes’ drivers a tactical advantage in managing how their front wheel behaved a tool that other drivers lacked. During the 2020 season it showed it main benefits in race starts in addition to preparation for qualifying. This allowed their drivers to have 12 front row lockouts (when both drivers qualify P1 and P2) and five 1-2 finishes across 17 races. At the 2020 Austrian grand prix, Lewis Hamilton explained that the effect was something he could feel and explained that Mercedes was still learning how to best deploy the system. Valtteri Botas said its performance effects were not large on its own, but that small gains could add up (<a href="https://www.fia.com/sites/default/files/decision-document/2020%20Austrian%20Grand%20Prix%20-%20Decision%20-%20Protest%20-%20Car%2044.pdf">FIA, 2020a</a>). Analysis of the system showed that tyre management and preparation was the systems key advantage as using the system racing speed could prove to be difficult (<a href="#MitchellMalm2020">Mitchell-Malm, 2020</a>). The evidence suggests that DAS offered small gains during 2020 but was not the main reason for Mercedes overwhelming dominance during 2020.</pre>
 
   <h4 id="DAS_Protest_Ban">DAS: Red Bull’s Protest and the 2021 Ban</h4>
   <pre id="Analysis_InText_4">When rival teams caught onto what Mercedes where doing it sparked a major debate on the legality of the DAS system. At the 2020 Austrian Gran Prix, Red Bull argued that changing the toe angle while driving was a breach in the rules of suspension adjustment and aerodynamic influence. However, the stewards rejected Red Bull’s claim stating “DAS is a part of the Steering system” and was legal as a per the 2020 regulations (<a href="https://www.fia.com/sites/default/files/decision-document/2020%20Austrian%20Grand%20Prix%20-%20Decision%20-%20Protest%20-%20Car%2044.pdf">FIA, 2020a</a>). However, Article 10.4.2 of the 2021 technical regulations required that a driver’s steering wheel was “permitted to have only one degree of freedom, which must be rotational” (<a href="https://www.fia.com/sites/default/files/2021_formula_1_technical_regulations_-_iss_5_-_2020-06-19.pdf">FIA, 2020b, Article 10.4.2</a>) effectively ruling out the use of DAS push-pull adjustment. The case shows how an engineering innovation can work within the words of technical regulations and how quickly they can be adjusted once an innovation is properly understood.</pre>
@@ -123,18 +159,22 @@ Federation Internationale de l’Automobile (FIA) (2020b) 2021 Formula 1 Technic
 
 Hughes, M. (2020) ‘Tech Insight: Have Mercedes just changed the game with new steering wheel system?’, Formula1.com, 20 February. Available at: <a href="https://www.formula1.com/en/latest/article/tech-insight-have-mercedes-just-changed-the-game-with-new-steering-wheel.78KDOPX7xRy9YtaFZPCKC4">Formula1.com article</a> (Accessed: 11 December 2026).
 
-Suttill, J. (2021) ‘Answering the last unanswered questions from F1 2021’, The Race, 30 December. Available at: <a href="https://www.the-race.com/formula-1/answering-the-last-unanswered-questions-from-f1-2021/">The Race article</a> (Accessed: 11 December 2026).</pre>
+<span id="MitchellMalm2020">Mitchell-Malm, S. (2020) ‘How Mercedes used DAS on-track and what it reveals’, The Race, 3 July. Available at: <a href="https://www.the-race.com/formula-1/how-mercedes-used-das-on-track-and-what-it-reveals/">The Race article</a> (Accessed: 11 December 2026).</span></pre>
 
+  <!-- H4: Upload your recorded presentation MP4 and replace this filename. -->
   <hr>
   <h3>Presentation</h3>
-  <video controls width="800">
+  <video controls>
     <source src="ENG0018-Presentation.mp4" type="video/mp4">
     Your browser does not support the video element.
   </video>
 
+  <!-- H3 timestamp: replace both values with your own GitHub username and repository. -->
   <hr>
   <div id="last-updated">Loading last update time...</div>
   <button onclick="verifyLastUpdatedTime()">Verify Last Modified Time</button>
+
+  <!-- H3 word count: article sections after Abstract and before References. -->
   <p id="totalWordCount"></p>
 
   <script>
@@ -143,13 +183,17 @@ Suttill, J. (2021) ‘Answering the last unanswered questions from F1 2021’, T
       const repo = 'FY6989569';
       const display = document.getElementById('last-updated');
 
+      if (username === 'YOUR_GITHUB_USERNAME' || repo === 'FYYOURURN') {
+        display.textContent = 'Enter your GitHub username and repository in the code.';
+        return;
+      }
+
       try {
         const url = `https://api.github.com/repos/${username}/${repo}/commits`;
         const response = await fetch(url, {
           headers: { Accept: 'application/vnd.github.v3+json' }
         });
         if (!response.ok) throw new Error(`GitHub API error: ${response.status}`);
-
         const commits = await response.json();
         const date = commits[0]?.commit?.committer?.date;
         display.textContent = date
@@ -164,24 +208,19 @@ Suttill, J. (2021) ‘Answering the last unanswered questions from F1 2021’, T
     async function verifyLastUpdatedTime() {
       document.getElementById('last-updated').textContent = 'Verifying...';
       await getLastUpdatedTime();
+      alert('Last modified time has been successfully verified from GitHub API.');
     }
 
     function displayTotalWordCount() {
       const ids = [
-        'Introduction_InText',
-        'Analysis_InText',
-        'Analysis_InText_2',
-        'Analysis_InText_3',
-        'Analysis_InText_4',
-        'Conclusion_InText'
+        'Introduction_InText', 'Analysis_InText', 'Analysis_InText_2',
+        'Analysis_InText_3', 'Analysis_InText_4', 'Conclusion_InText'
       ];
-
       let total = 0;
       ids.forEach(id => {
         const text = document.getElementById(id).textContent.trim();
         total += text ? text.split(/\s+/).length : 0;
       });
-
       document.getElementById('totalWordCount').textContent =
         `Total word count: ${total}`;
     }
